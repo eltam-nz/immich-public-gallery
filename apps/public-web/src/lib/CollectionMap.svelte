@@ -59,7 +59,7 @@
 <style>
   .where {
     margin: 0 0 2rem; padding: 0.55rem;
-    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+    background: var(--surface); border-radius: var(--radius);
   }
   .map {
     height: 14rem;
@@ -74,12 +74,12 @@
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   figcaption a {
     display: inline-block; min-height: 2.75rem; padding: 0.4rem 0;
-    font-weight: 700; font-size: 1.05rem;
+    font-weight: 500; font-size: 1.05rem;
   }
   .n { color: var(--muted); }
   .map :global(.place-label) {
-    background: #ffffff; color: #111111; border: 0.0625rem solid #555; border-radius: 0.3rem;
-    font: 600 0.85rem/1.2 system-ui, sans-serif; padding: 0.15rem 0.4rem; box-shadow: none;
+    background: #ffffff; color: #141414; border: 0; border-radius: 999px;
+    font: 500 0.85rem/1.2 var(--font); padding: 0.2rem 0.6rem; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
   }
   .map :global(.place-label::before) { display: none; }
   .map :global(.leaflet-control-attribution) { font-size: 0.7rem; }

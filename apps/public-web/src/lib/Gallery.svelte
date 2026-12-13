@@ -54,7 +54,7 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.375rem;
   }
   li {
     flex-grow: calc(var(--r) * 100);
@@ -78,23 +78,25 @@
     background: var(--surface-2);
     cursor: zoom-in;
     overflow: hidden;
-    border-radius: 0.75rem;
-    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    border-radius: var(--radius-sm);
   }
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.25s ease;
+    animation: fade 0.8s var(--ease) both;
+    transition: transform 0.8s var(--ease), opacity 0.4s var(--ease);
   }
-  button:hover img { transform: scale(1.03); }
+  button:hover img { transform: scale(1.04); }
+  .grid:has(button:hover) button:not(:hover) img { opacity: 0.82; }
   /* Play badge on video tiles: dark pill with a play triangle and the length. */
   .play {
     position: absolute; left: 0.5rem; bottom: 0.5rem;
     display: inline-flex; align-items: center; gap: 0.3rem;
     padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: 999px;
-    background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 0.85rem; font-weight: 700;
+    background: rgba(11, 11, 11, 0.72); color: #f2f0eb; font-size: 0.85rem; font-weight: 500;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
-  @media (max-width: 40rem) { .grid { gap: 0.35rem; } button { border-radius: 0.55rem; } }
+  @media (max-width: 40rem) { .grid { gap: 0.3rem; } }
 </style>

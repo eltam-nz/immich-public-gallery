@@ -144,7 +144,7 @@
       <div class="hero"><img src={previewOf(hero)} alt="" /></div>
     {/if}
     <div class="page-head" class:over-hero={!!hero}>
-      {#if route.view === 'featured'}<p class="kicker"><Icon name="star" />Selected favourites</p>{/if}
+      {#if route.view === 'featured'}<p class="kicker">Selected favourites</p>{/if}
       <h1>{heading}</h1>
       <p class="meta">
         {#if !loading && !error}<span><Icon name="photo" />{mediaCount(photos.length, photos.filter((p) => p.type === 'video').length)}</span>{/if}
@@ -192,49 +192,50 @@
   .topbar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; gap: 1rem;
-    padding: 0.5rem 1rem;
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
-    min-height: 4rem;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
-    border-bottom: 0.0625rem solid var(--border);
+    padding: 0.6rem 1.25rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    min-height: 4.25rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 0.0625rem solid var(--line);
   }
-  .site { font-weight: 700; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site { font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .home { flex: none; }
+  .home :global(svg) { transition: transform 0.3s var(--ease); }
+  .home:hover :global(svg) { transform: translateX(-0.2rem); }
   main {
     max-width: 90rem; margin: 0 auto;
-    padding: 1.25rem 1rem 4rem;
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
+    padding: 2rem 1.25rem 5rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
   }
+  main > :global(*) { animation: rise 0.6s var(--ease) backwards; }
+  main > :global(:nth-child(2)) { animation-delay: 0.06s; }
+  main > :global(:nth-child(3)) { animation-delay: 0.12s; }
 
   .hero {
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);
-    aspect-ratio: 16 / 9; max-height: 55vh; width: 100%; background: var(--surface-2);
+    border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; background: var(--surface);
   }
-  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; animation: fade 0.9s var(--ease) both; }
 
-  .page-head { margin-bottom: 1.5rem; }
-  /* On collection/featured pages, the title sits on a card overlapping the photo. */
+  .page-head { margin-bottom: 2rem; }
+  /* On collection/featured pages, the title sits on a paper card cut into the photo. */
   .page-head.over-hero {
-    position: relative; margin: -2.5rem 0.75rem 1.5rem; padding: 1.1rem 1.25rem 1.25rem;
-    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    position: relative; margin: -4.5rem 0 2rem; padding: 1.25rem 1.5rem 0 0;
+    background: var(--bg); border-radius: 0 var(--radius) 0 0;
     max-width: 50rem;
   }
-  h1 { font-size: 1.9rem; }
-  .sub { margin: 0.35rem 0 0; color: var(--muted); }
-  .page-head .meta { margin: 0.5rem 0 0; }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 0.25rem;
-    color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem;
-  }
-  .desc { margin: 0.75rem 0 0; max-width: 45rem; }
+  h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.75rem); letter-spacing: -0.035em; line-height: 1.02; }
+  .sub { margin: 0.5rem 0 0; color: var(--muted); }
+  .page-head .meta { margin: 0.75rem 0 0; }
+  .kicker { margin: 0 0 0.5rem; color: var(--muted); font-weight: 500; }
+  .desc { margin: 1rem 0 0; max-width: 40rem; font-size: 1.15rem; line-height: 1.55; }
   .status { color: var(--muted); padding: 2rem 0; font-size: 1.1rem; }
   @media (max-width: 40rem) {
-    h1 { font-size: 1.6rem; }
     .hero { aspect-ratio: 4 / 3; }
-    .page-head.over-hero { margin: -2rem 0.4rem 1.25rem; padding: 1rem; }
+    .page-head.over-hero { margin: -3rem 0 1.5rem; padding: 1rem 1rem 0 0; }
   }
 </style>

@@ -88,25 +88,25 @@
   .map {
     height: 60vh; min-height: 18rem;
     border-radius: var(--radius); overflow: hidden;
-    box-shadow: var(--shadow-lg);
     margin-bottom: 2rem;
     background: var(--surface-2);
   }
-  h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+  h2 { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; padding-top: 0.75rem; border-top: 0.0625rem solid var(--line); margin-bottom: 1rem; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; max-width: 45rem; }
   .list a {
     display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 0.55rem;
-    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-    border: 0.125rem solid transparent;
+    background: var(--surface); border-radius: var(--radius);
     color: var(--fg); text-decoration: none;
+    transition: background-color 0.3s var(--ease);
   }
-  .list a:hover { border-color: var(--border); }
+  .list a:hover { background: var(--surface-2); }
+  .list a:hover .go { transform: translateX(0.3rem); }
   .thumb { flex: none; width: 4.5rem; height: 4.5rem; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .text { display: grid; flex: 1; min-width: 0; }
-  .name { font-weight: 700; font-size: 1.15rem; }
+  .name { font-weight: 500; font-size: 1.2rem; letter-spacing: -0.015em; }
   .meta { color: var(--muted); }
-  .go { font-size: 2rem; padding: 0 0.5rem; }
+  .go { font-size: 2rem; padding: 0 0.5rem; transition: transform 0.4s var(--ease); }
 
   /* Leaflet controls and popups, made bigger and easier to tap. */
   .map :global(.leaflet-control-zoom a) {
@@ -115,7 +115,7 @@
   .map :global(.leaflet-popup-content) { margin: 0.75rem; font: inherit; font-size: 1rem; }
   .map :global(.leaflet-popup-close-button) { width: 2.75rem !important; height: 2.75rem !important; font-size: 1.75rem !important; }
   .map :global(.pop) { display: grid; gap: 0.25rem; }
-  .map :global(.pop img) { width: 100%; height: 8rem; object-fit: cover; border-radius: 0.4rem; }
+  .map :global(.pop img) { width: 100%; height: 8rem; object-fit: cover; border-radius: var(--radius-sm); }
   .map :global(.pop strong) { font-size: 1.15rem; }
   .map :global(.pop .btn) { margin-top: 0.5rem; color: var(--accent-fg); }
   .map :global(.leaflet-tooltip) { font-size: 0.95rem; }

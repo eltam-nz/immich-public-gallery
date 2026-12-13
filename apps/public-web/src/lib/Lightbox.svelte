@@ -128,9 +128,11 @@
   dialog {
     border: 0; padding: 0; margin: 0;
     width: 100vw; height: 100dvh; max-width: none; max-height: none;
-    background: var(--photo-bg); color: #f5f5f5;
+    background: var(--photo-bg); color: #f2f0eb;
+    animation: fade 0.35s var(--ease) both;
   }
-  .stage img, .stage video { border-radius: 0.6rem; }
+  .stage img, .stage video { border-radius: 0.2rem; }
+  .stage img { animation: fade 0.5s var(--ease) both; }
   dialog::backdrop { background: var(--photo-bg); }
   .layout {
     height: 100%;
@@ -151,40 +153,41 @@
     grid-area: info;
     padding: 0.75rem 1.25rem 0.5rem;
     max-height: 34dvh; overflow-y: auto;
-    background: #14171c;
-    border-top: 0.0625rem solid #2b3038;
+    background: var(--photo-bg);
+    border-top: 0.0625rem solid #2a2a28;
   }
   .pos {
-    display: inline-block; margin: 0; padding: 0.05rem 0.7rem; border-radius: 999px;
-    background: #2b3038; color: #e5e7eb; font-size: 0.9rem; font-weight: 600;
+    display: inline-block; margin: 0; color: #bcb8b0; font-variant-numeric: tabular-nums;
   }
-  .caption { font-size: 1.2rem; font-weight: 600; margin: 0.25rem 0; }
+  .caption { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 0.4rem 0 0.75rem; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0; }
-  dt { color: #d4d4d4; }
+  dt { color: #bcb8b0; }
   dd { margin: 0; overflow-wrap: anywhere; }
   .linkish {
-    background: none; border: 0; padding: 0; color: #a7f3d0; text-decoration: underline;
+    background: none; border: 0; padding: 0; color: #f2f0eb; text-decoration: underline; text-underline-offset: 0.2em;
     cursor: pointer; text-align: left; min-height: 2.75rem;
     display: inline-flex; align-items: center; gap: 0.35rem;
   }
   .tags { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .tags li { background: #2b3038; padding: 0.15rem 0.8rem; border-radius: 999px; }
+  .tags li { background: #1d1c1a; border: 0.0625rem solid #4a4844; padding: 0.15rem 0.8rem; border-radius: 999px; }
   .controls {
     grid-area: controls;
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;
     padding: 0.6rem 0.75rem;
     padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
-    background: #0b0d10;
+    background: var(--photo-bg);
   }
   .ctl {
     min-height: 3.25rem;
-    border: 0.125rem solid #4b5563; border-radius: 999px;
-    background: #1f242c; color: #f5f5f5;
-    font-weight: 700; font-size: 1rem; cursor: pointer;
+    border: 0.0625rem solid #6f6b64; border-radius: 999px;
+    background: #1d1c1a; color: #f2f0eb;
+    font-weight: 500; font-size: 1rem; cursor: pointer;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
     display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   }
-  .ctl.close { background: #f5f5f5; border-color: #f5f5f5; color: #000; }
-  .ctl:not(:disabled):hover { border-color: #f5f5f5; }
+  .ctl:not(:disabled):hover { background: #f2f0eb; color: #0b0b0b; }
+  .ctl.close { background: #f2f0eb; border-color: #f2f0eb; color: #0b0b0b; }
+  .ctl.close:hover { background: #ffffff; }
   .ctl:disabled { opacity: 0.3; cursor: default; }
   .ctl span { font-size: 1.4rem; line-height: 1; }
 
@@ -195,7 +198,7 @@
       grid-template-rows: minmax(0, 1fr) auto;
       grid-template-areas: 'stage info' 'controls info';
     }
-    .info { max-height: none; border-top: 0; border-left: 0.0625rem solid #444; padding: 1.5rem; }
+    .info { max-height: none; border-top: 0; border-left: 0.0625rem solid #2a2a28; padding: 1.5rem; }
     .controls { max-width: 40rem; width: 100%; justify-self: center; background: transparent; }
   }
 </style>
