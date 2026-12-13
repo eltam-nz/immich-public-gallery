@@ -88,22 +88,24 @@
   .map {
     height: 60vh; min-height: 18rem;
     border-radius: var(--radius); overflow: hidden;
-    border: 0.125rem solid var(--border);
+    border: 0.0625rem solid var(--line);
     margin-bottom: 2rem;
     background: var(--surface);
   }
-  h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+  h2 { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; padding-top: 0.75rem; border-top: 0.0625rem solid var(--line); margin-bottom: 1rem; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; max-width: 45rem; }
   .list a {
     display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 0.5rem;
-    border: 0.125rem solid var(--border); border-radius: var(--radius);
+    border: 0.0625rem solid var(--line); border-radius: var(--radius);
     color: var(--fg); text-decoration: none;
   }
-  .list a:hover { border-color: var(--fg); }
+  .list a:hover { background: var(--surface-hover); }
+  .list a:hover .go { transform: translateX(0.3rem); }
+  .go { transition: transform 0.4s var(--ease); }
   .thumb { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 0.5rem; overflow: hidden; background: var(--surface); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .text { display: grid; flex: 1; min-width: 0; }
-  .name { font-weight: 700; font-size: 1.15rem; }
+  .name { font-weight: 500; font-size: 1.2rem; letter-spacing: -0.015em; }
   .meta { color: var(--muted); }
   .go { font-size: 2rem; padding: 0 0.5rem; }
 

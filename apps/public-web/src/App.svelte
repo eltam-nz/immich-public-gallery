@@ -162,24 +162,31 @@
   .topbar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; gap: 1rem;
-    padding: 0.5rem 1rem;
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
-    min-height: 4rem;
-    background: var(--bg);
-    border-bottom: 0.0625rem solid var(--border);
+    padding: 0.6rem 1.25rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    min-height: 4.25rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 0.0625rem solid var(--line);
   }
-  .site { font-weight: 700; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site { font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .home { flex: none; }
+  .home span { transition: transform 0.3s var(--ease); }
+  .home:hover span { transform: translateX(-0.2rem); }
   main {
     max-width: 90rem; margin: 0 auto;
-    padding: 1.25rem 1rem 4rem;
-    padding-left: max(1rem, env(safe-area-inset-left));
-    padding-right: max(1rem, env(safe-area-inset-right));
+    padding: 2rem 1.25rem 5rem;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
   }
-  .page-head { margin-bottom: 1.25rem; }
-  h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
-  .sub { margin: 0.25rem 0 0; color: var(--muted); }
-  .desc { margin: 0.75rem 0 0; max-width: 45rem; }
+  main > :global(*) { animation: rise 0.6s var(--ease) both; }
+  main > :global(:nth-child(2)) { animation-delay: 0.06s; }
+  main > :global(:nth-child(3)) { animation-delay: 0.12s; }
+  .page-head { margin-bottom: 2rem; display: grid; gap: 0.5rem; }
+  h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.75rem); letter-spacing: -0.035em; line-height: 1.02; }
+  .sub { margin: 0; color: var(--muted); }
+  .desc { margin: 0.25rem 0 0; max-width: 40rem; font-size: 1.15rem; line-height: 1.55; }
   .status { color: var(--muted); padding: 2rem 0; font-size: 1.1rem; }
 </style>

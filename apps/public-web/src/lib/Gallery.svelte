@@ -35,7 +35,7 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.375rem;
   }
   li {
     flex-grow: calc(var(--r) * 100);
@@ -58,12 +58,16 @@
     background: var(--surface);
     cursor: zoom-in;
     overflow: hidden;
-    border-radius: 0.4rem;
+    border-radius: 0.25rem;
   }
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    animation: fade 0.8s var(--ease) both;
+    transition: transform 0.8s var(--ease), opacity 0.4s var(--ease);
   }
+  button:hover img { transform: scale(1.04); }
+  .grid:has(button:hover) button:not(:hover) img { opacity: 0.82; }
 </style>
